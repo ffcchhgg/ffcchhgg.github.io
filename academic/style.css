@@ -1,0 +1,106 @@
+
+:root{--bg:#f6f5ed;--ink:#242e29;--soft:#59665f;--line:#d8d9cc;--accent:#44665c;--panel:#ebece1;--gold:#a15235;--paper:#fbfaf5}
+
+:root.dark{color-scheme:dark;--bg:#232923;--ink:#f4f0e4;--soft:#c2c4b5;--line:#474e42;--accent:#bdcfac;--panel:#30382f;--gold:#f1ba87;--paper:#292f27}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:94px}
+body{background:var(--bg);color:var(--ink);margin:0;font:17px/1.6 'Segoe UI',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{color:var(--gold)}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav,.head,.links a,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:18px}
+nav{width:min(1370px,93%);margin:auto;min-height:68px;font-size:15px}
+nav>a{font: bold 23px Georgia;letter-spacing:-.6px}
+small{font:600 11px/1.5 'Segoe UI',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+nav small{margin-left:14px;color:var(--soft);font-weight:500}
+.menu{display:flex;align-items:center;gap:24px}
+button{border:1px solid var(--line);width:62px;height:32px;border-radius:22px;background:linear-gradient(#fffdf3,#e1e7d3);cursor:pointer;padding:3px;position:relative}
+button:after{content:'';display:block;margin-left:30px;width:24px;height:24px;background:#eac466;border-radius:50%;box-shadow:inset 0 -3px #0001;transition:margin .25s}
+.dark button{background:radial-gradient(circle at 75% 29%,#fdf3ba 1px,transparent 2px),radial-gradient(circle at 62% 61%,#fff 1px,transparent 2px),#374033}
+.dark button:after{margin:0;background:#e5eadb;box-shadow:inset -5px -2px #92a08c}
+
+main{width:min(1210px,89%);margin:42px auto;display:grid;grid-template-columns:24% 1fr;gap:8%;align-items:start}
+aside{position:sticky;top:94px}
+aside svg{width:100%;height:clamp(204px,32vh,355px);display:block;object-fit:cover;border-radius:5px;background:#e5deca}
+aside svg{aspect-ratio:300/355}
+.dark aside svg{filter:brightness(.84) saturate(.76)}
+.dark aside svg #sky stop:first-child{stop-color:#415664}
+.dark aside svg #sky stop:last-child{stop-color:#e2a26f}
+
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1{font-size:clamp(42px,4vw,58px);line-height:1.02;letter-spacing:-2px;margin:18px 0 10px}
+aside p,article p,.school p,footer{color:var(--soft)}
+aside p{font-size:16px;line-height:1.5}
+.links{margin-top:22px;border-bottom:1px solid var(--line)}
+.links a{border-top:1px solid var(--line);padding:8px 0;font-size:16px}
+.links span{color:var(--accent)}
+
+.head{border-bottom:1px solid var(--line);padding:0 0 12px;align-items:baseline}
+h2{font-size:clamp(29px,3vw,39px);line-height:1.2;letter-spacing:-1px}
+section+section{margin-top:46px}
+.lead{font:clamp(23px,2.1vw,30px)/1.4 Georgia;margin:21px 0 13px;letter-spacing:-.4px}
+.lead em{color:var(--accent)}
+.note{max-width:68ch;color:var(--soft);font-size:18px}
+
+article{display:grid;grid-template-columns:140px auto;align-items:center;gap:26px;padding:22px 0;border-bottom:1px solid var(--line)}
+article svg{width:100%;border-radius:5px;background:var(--panel);color:var(--accent);border:1px solid var(--line)}
+h3{font-size:25px;line-height:1.27;margin-bottom:6px;font-weight:600}
+article p{font-size:16px}
+.school{display:grid;grid-template-columns:170px auto;padding:22px 0;border-bottom:1px solid var(--line)}
+time{font:17px Georgia;color:var(--accent);padding-top:6px}
+.row{justify-content:start;flex-wrap:wrap;padding:22px 0}
+.row a{border-bottom:1px solid var(--line);color:var(--accent)}
+.row a:hover{color:var(--gold)}
+footer{font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+@media(max-height:720px){aside{position:static}
+}
+
+@media(max-width:950px){main{gap:5%;grid-template-columns:26% 1fr}
+nav small{display:none}
+article{grid-template-columns:112px auto;gap:16px}
+}
+
+@media(max-width:750px){main{display:block;margin:24px auto}
+aside{position:static;display:grid;grid-template-columns:31% 1fr;gap:15px;align-items:center;margin-bottom:36px}
+aside svg{height:auto}
+h1{font-size:clamp(30px,6.5vw,44px);margin:0 0 8px}
+aside p{font-size:14px}
+.links{grid-column:1/-1;display:flex;justify-content:space-between;gap:6px;margin:0;border-top:1px solid var(--line)}
+.links a{border:none;font-size:14px;gap:4px}
+nav{min-height:55px;width:90%}
+nav>a{display:none}
+.menu{width:100%;justify-content:space-between;gap:6px;font-size:14px}
+article{grid-template-columns:24% auto;gap:13px}
+article h3{font-size:21px}
+article p,.note{font-size:16px}
+.school{display:block}
+h2{font-size:26px}
+.head{gap:6px}
+small{font-size:10px;letter-spacing:1px}
+section+section{margin-top:32px}
+.school h3{margin-top:8px}
+.lead{font-size:22px}
+}
+
+@media(max-width:370px){.head small{display:none}
+article{display:block}
+article svg{display:none}
+}
+
+
+nav{gap:16px}nav>a{white-space:nowrap}.menu{margin-left:auto;overflow-x:auto;min-width:0;justify-content:flex-start;white-space:nowrap;padding:8px 0}
+.controls{display:flex;gap:12px;align-items:center}
+#language{background:none;border:none;font-size:14px;color:var(--accent);width:auto;white-space:nowrap;font-weight:600}
+#language:after{display:none}
+aside img{width:100%;max-height:36vh;object-fit:cover;border-radius:5px}
+.school p{white-space:pre-line}.school .row{padding:10px 0 0}
+main>div,.school>div{min-width:0;overflow-wrap:anywhere}
+:lang(zh-CN) h1{font-family:Georgia,serif}
+html[lang=zh-CN] h2,html[lang=zh-CN] h3,html[lang=zh-CN] .lead{font-family:'Songti SC','SimSun',serif;letter-spacing:0}
+html[lang=zh-CN] .lead{line-height:1.55}
+@media(max-width:750px){nav{flex-wrap:wrap;gap:0;padding-top:7px}nav>a{display:block;font-size:20px}.menu{order:3;width:100%;gap:20px}.controls{gap:8px}html{scroll-padding-top:96px}.links{flex-wrap:wrap}.links a{padding-block:6px}.head{flex-wrap:wrap}aside img{max-height:155px}footer{flex-wrap:wrap}}
+@media(max-height:810px),(min-width:751px) and (max-width:1080px){aside{position:static}}
+@media print{header,footer{display:none}aside{position:static}article,.school{break-inside:avoid}}
